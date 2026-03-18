@@ -1,0 +1,14 @@
+services:
+  oura-mcp:
+    build: .
+    container_name: oura-mcp
+    restart: unless-stopped
+    ports:
+      - "${PORT:-3333}:3333"
+    environment:
+      - OURA_TOKEN=${OURA_TOKEN}
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges
